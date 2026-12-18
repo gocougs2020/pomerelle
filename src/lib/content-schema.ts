@@ -12,7 +12,7 @@ const optionalUrl = z
   .string()
   .trim()
   .max(500)
-  .refine((v) => v === "" || /^https:\/\//.test(v) || v.startsWith("/"), "Use a full address starting with https:// or a page on this site starting with /")
+  .refine((v) => v === "" || /^https:\/\/[^\s]+$/.test(v) || /^\/(?![/\\])\S*$/.test(v), "Use a full address starting with https:// or a page on this site starting with /")
   .transform((v) => (v === "" ? null : v));
 
 /** Mountain-time wall clock from a datetime-local input, e.g. "2027-02-27T10:00". */

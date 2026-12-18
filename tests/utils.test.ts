@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { csvCell, toCsv } from "@/lib/csv";
 import { slugify } from "@/lib/slug";
 import { localDateKey, utcToZonedLocal, zonedLocalToUtc } from "@/lib/time";
+import { alertSchema } from "@/lib/content-schema";
 
 describe("CSV export", () => {
   it("neutralizes spreadsheet formulas", () => {
@@ -30,5 +31,23 @@ describe("slugs", () => {
   it("makes readable addresses", () => {
     expect(slugify("Kids Day Race!! - Sat Feb. 28th")).toBe("kids-day-race-sat-feb-28th");
     expect(slugify("Barry's Run")).toBe("barrys-run");
+  });
+});
+
+describe("content links", () => {
+  const link = (linkUrl: string) =>
+    alertSchema.safeParse({ message: "Lifts open at 9", tone: "info", linkUrl, linkLabel: "", startsAtLocal: "", endsAtLocal: "", isActive: true }).success;
+
+  it("accepts https addresses and pages on this site", () => {
+    expect(link("")).toBe(true);
+    expect(link("/conditions")).toBe(true);
+    expect(link("https://estore.pomerelle.com/")).toBe(true);
+  });
+
+  it("rejects other schemes and addresses that leave the site", () => {
+    expect(link("javascript:alert(1)")).toBe(false);
+    expect(link("http://example.com")).toBe(false);
+    expect(link("//example.com")).toBe(false);
+    expect(link("/\\example.com")).toBe(false);
   });
 });
