@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { findAdminRedirect, resolveSlug } from "@/lib/route-lookup";
+import { POSTS_PER_PAGE } from "@/lib/news-paging";
+import { findAdminRedirect, newsPageExists, resolveSlug } from "@/lib/route-lookup";
 
 /**
  * Runs before pages, only on the paths the matcher lets through:
@@ -54,11 +55,23 @@ export async function proxy(request: NextRequest) {
     return response;
   }
 
+  // News list pages: /news/page/2 and up, only while there are posts to show.
+  const listPage = /^\/news\/page\/([^/]+)\/?$/.exec(pathname);
+  if (listPage) {
+    const n = listPage[1];
+    if (!/^[1-9]\d{0,3}$/.test(n) || Number(n) < 2) return notFound(request);
+    try {
+      return (await newsPageExists(Number(n), POSTS_PER_PAGE)) ? NextResponse.next() : notFound(request);
+    } catch (err) {
+      console.error("proxy: news page lookup failed", err);
+      return NextResponse.next();
+    }
+  }
+
   const detail = /^\/(news|events)\/([^/]+)\/?$/.exec(pathname);
   if (detail) {
     const collection = detail[1] as "news" | "events";
     const slug = decodeURIComponent(detail[2]);
-    if (slug === "page" || slug.endsWith(".ics")) return NextResponse.next();
     if (!slugPattern.test(slug)) return notFound(request);
     try {
       const outcome = await resolveSlug(collection, slug);
@@ -93,6 +106,7 @@ export const config = {
     "/admin",
     "/admin/:path*",
     "/news/:slug",
+    "/news/page/:n",
     "/events/:slug",
     // Everything else that isn't a known page, an API route, or a file with an extension.
     {

@@ -38,7 +38,8 @@ const summaryColumns = {
 /** Live = published and its publish time has passed. Scheduling needs no job: the query decides. */
 const live = and(eq(posts.status, "published"), lte(posts.publishAt, sql`now()`));
 
-export const POSTS_PER_PAGE = 9;
+import { POSTS_PER_PAGE } from "@/lib/news-paging";
+export { POSTS_PER_PAGE };
 
 export async function getLatestPosts(limit = 3): Promise<PostSummary[]> {
   "use cache";

@@ -172,7 +172,7 @@ async function notify(leadId: string, kind: LeadKind, p: Prepared, suspectedSpam
               intro:
                 kind === "job"
                   ? "Thanks for wanting to work at Pomerelle. We read every application and will reach out if it's a fit."
-                  : "Thanks for reaching out. We read every message and usually reply within a day or two.",
+                  : "Thanks for reaching out. We read every message and will reply by email.",
               phone: business.phone,
               snowPhone: business.snowPhone,
             }),

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { EventList } from "@/components/site/event-list";
+import { JsonLd } from "@/components/site/page-parts";
 import { Forecast } from "@/components/site/forecast";
 import { SnowStake } from "@/components/site/snow-stake";
 import { dayTickets } from "@/content/prices";
@@ -10,17 +11,18 @@ import { getConditions } from "@/lib/conditions";
 import { mountainStatusLabels } from "@/lib/conditions-schema";
 import { getUpcomingEvents } from "@/lib/events";
 import { getLatestPosts } from "@/lib/posts";
-import { getOperations } from "@/lib/settings";
+import { getBusiness, getOperations } from "@/lib/settings";
 import { formatDateMedium, formatDateTime } from "@/lib/time";
 import { getMountainWeather } from "@/lib/weather";
 
 export default async function HomePage() {
-  const [conditions, ops, events, posts, weather] = await Promise.all([
+  const [conditions, ops, events, posts, weather, business] = await Promise.all([
     getConditions(),
     getOperations(),
     getUpcomingEvents(3),
     getLatestPosts(3),
     getMountainWeather(),
+    getBusiness(),
   ]);
   const { report, counts } = conditions;
   const powderDay = !!report && report.newSnow24h >= ops.powderDayInches;
@@ -28,6 +30,7 @@ export default async function HomePage() {
 
   return (
     <>
+      <JsonLd data={resortJsonLd(business)} />
       {/* ───────── Hero: the mountain, and today's snow on the stake ───────── */}
       <section aria-labelledby="hero-title" className="relative isolate overflow-hidden bg-night text-white">
         <Image
@@ -314,4 +317,30 @@ export default async function HomePage() {
       ) : null}
     </>
   );
+}
+
+const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, "");
+
+/** Tells search engines what Pomerelle is and how to reach it. Built from the admin's business settings. */
+function resortJsonLd(b: Awaited<ReturnType<typeof getBusiness>>) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "SkiResort",
+    name: b.name,
+    url: siteUrl,
+    logo: `${siteUrl}/logo-mark-512.png`,
+    image: `${siteUrl}/opengraph-image.jpg`,
+    description: "A family-owned ski and snowboard mountain in the Albion Mountains of southern Idaho, with night skiing under the lights.",
+    telephone: b.phone,
+    email: b.email,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: b.street,
+      addressLocality: b.city,
+      addressRegion: b.region,
+      postalCode: b.postalCode,
+      addressCountry: "US",
+    },
+    sameAs: [b.facebookUrl, b.instagramUrl].filter(Boolean),
+  };
 }

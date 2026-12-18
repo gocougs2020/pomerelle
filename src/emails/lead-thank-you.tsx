@@ -3,7 +3,7 @@ import { EmailLayout, type EmailFooter, headingStyle, textStyle } from "./layout
 
 export default function LeadThankYouEmail({
   name = "Jordan",
-  intro = "Thanks for reaching out. We read every message and usually reply within a day or two.",
+  intro = "Thanks for reaching out. We read every message and will reply by email.",
   phone = "(208) 673-5599",
   snowPhone = "(208) 673-5555",
   footer,

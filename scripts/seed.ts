@@ -83,7 +83,7 @@ async function main() {
       seasonTotal: 62,
       surface: null,
       roadConditions:
-        "Howell Canyon Road is plowed and sanded as needed. The road is currently dry. Snow tires, traction devices, or 4-wheel drive are always advised.",
+        "Howell Canyon Road is plowed and sanded as needed. The road is currently dry.",
       authorName: "Copied from the old website",
     });
 

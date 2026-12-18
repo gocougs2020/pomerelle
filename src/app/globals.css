@@ -54,6 +54,11 @@
     -webkit-font-smoothing: antialiased;
   }
 
+  /* The header is sticky: keep anchors and focused fields from hiding under it (WCAG 2.4.11). */
+  html {
+    scroll-padding-top: 6rem;
+  }
+
   :focus-visible {
     outline: 3px solid var(--color-sun);
     outline-offset: 3px;

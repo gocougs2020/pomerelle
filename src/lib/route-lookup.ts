@@ -32,6 +32,14 @@ export async function resolveSlug(collection: "events" | "news", slug: string): 
   return { kind: "missing" };
 }
 
+/** Does page `page` of the news list have any posts? (Page size matches POSTS_PER_PAGE in lib/posts.) */
+export async function newsPageExists(page: number, perPage: number): Promise<boolean> {
+  const [row] = await rows<{ n: number }>(sql`
+    SELECT count(*)::int AS n FROM posts e WHERE ${liveCondition.news}
+  `);
+  return Number(row?.n ?? 0) > (page - 1) * perPage;
+}
+
 /** A redirect an Admin added in Admin > Redirects. Counts the hit. */
 export async function findAdminRedirect(path: string): Promise<{ destination: string; permanent: boolean } | null> {
   const normalized = (path.length > 1 ? path.replace(/\/+$/, "") : path).toLowerCase();
