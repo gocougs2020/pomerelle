@@ -42,17 +42,17 @@ export default async function ConditionsPage() {
         intro={
           report ? (
             <p>
-              Updated {formatDateTime(report.reportedAt)}. For the recorded report, call the snow line at{" "}
-              <a href={telHref(business.snowPhone)} className="font-semibold whitespace-nowrap text-white underline">
-                {business.snowPhone}
+              Updated {formatDateTime(report.reportedAt)}. For the recorded report, call {business.snowPhone ? "the snow line" : "us"} at{" "}
+              <a href={telHref(business.snowPhone || business.phone)} className="font-semibold whitespace-nowrap text-white underline">
+                {business.snowPhone || business.phone}
               </a>
               .
             </p>
           ) : (
             <p>
-              The first report of the season will be posted here. Until then, call the snow line at{" "}
-              <a href={telHref(business.snowPhone)} className="font-semibold whitespace-nowrap text-white underline">
-                {business.snowPhone}
+              The first report of the season will be posted here. Until then, call {business.snowPhone ? "the snow line" : "us"} at{" "}
+              <a href={telHref(business.snowPhone || business.phone)} className="font-semibold whitespace-nowrap text-white underline">
+                {business.snowPhone || business.phone}
               </a>
               .
             </p>
@@ -230,7 +230,7 @@ const statusStyle: Record<Lift["status"], string> = {
 
 function LiftTable({ lifts }: { lifts: Lift[] }) {
   return (
-    <div className="overflow-x-auto rounded-sign bg-white ring-1 ring-line">
+    <div role="region" aria-label="Lift status" tabIndex={0} className="overflow-x-auto rounded-sign bg-white ring-1 ring-line">
       <table className="w-full min-w-[34rem] text-left">
         <caption className="sr-only">Lift status</caption>
         <thead className="border-b border-line text-sm text-slate">

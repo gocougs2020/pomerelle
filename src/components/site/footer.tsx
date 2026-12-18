@@ -28,14 +28,16 @@ export async function SiteFooter() {
                 </a>
               </dd>
             </div>
-            <div className="flex gap-2">
-              <dt className="w-24 shrink-0 text-white/65">Snow line</dt>
-              <dd>
-                <a href={telHref(b.snowPhone)} className="text-white underline decoration-white/40 hover:decoration-white">
-                  {b.snowPhone}
-                </a>
-              </dd>
-            </div>
+            {b.snowPhone ? (
+              <div className="flex gap-2">
+                <dt className="w-24 shrink-0 text-white/65">Snow line</dt>
+                <dd>
+                  <a href={telHref(b.snowPhone)} className="text-white underline decoration-white/40 hover:decoration-white">
+                    {b.snowPhone}
+                  </a>
+                </dd>
+              </div>
+            ) : null}
             <div className="flex gap-2">
               <dt className="w-24 shrink-0 text-white/65">Email</dt>
               <dd>
@@ -54,10 +56,12 @@ export async function SiteFooter() {
               <dt className="text-white/65">Day skiing</dt>
               <dd className="text-white">{ops.dayHours}</dd>
             </div>
-            <div>
-              <dt className="text-white/65">Night skiing</dt>
-              <dd className="text-white">{ops.nightHours}</dd>
-            </div>
+            {ops.nightHours ? (
+              <div>
+                <dt className="text-white/65">Night skiing</dt>
+                <dd className="text-white">{ops.nightHours}</dd>
+              </div>
+            ) : null}
           </dl>
           {ops.scheduleNote ? <p className="mt-3 text-sm text-white/75">{ops.scheduleNote}</p> : null}
           <div className="mt-6 flex flex-wrap gap-2">
@@ -116,9 +120,6 @@ export async function SiteFooter() {
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-5 text-sm text-white/60 sm:px-6">
           <p>{b.name}. Tickets, passes, and accounts are sold through our online store.</p>
-          <Link href="/admin" className="text-white/60 underline hover:text-white" prefetch={false}>
-            Staff sign-in
-          </Link>
         </div>
       </div>
     </footer>

@@ -6,7 +6,7 @@ export function NotFoundContent() {
     <section aria-labelledby="nf-title" className="bg-night text-white">
       <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:py-28">
         <p className="type-data text-2xl text-sun">404</p>
-        <h1 id="nf-title" className="type-display mt-3 max-w-3xl text-[clamp(2.75rem,8vw,5.5rem)]">
+        <h1 id="nf-title" className="type-display mt-3 max-w-3xl text-[clamp(2.75rem,8vw,5.75rem)]">
           This page isn&apos;t on the map.
         </h1>
         <p className="mt-5 max-w-xl text-lg text-white/90 sm:text-xl">The link may be old, or the page may have moved. These will get you where you&apos;re going.</p>

@@ -12,7 +12,7 @@ export default function SiteError({ error, retry }: { error: unknown; retry: () 
   return (
     <section aria-labelledby="err-title" className="bg-night text-white">
       <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:py-28">
-        <h1 id="err-title" className="type-display max-w-3xl text-[clamp(2.5rem,7vw,4.75rem)]">
+        <h1 id="err-title" className="type-display max-w-3xl text-[clamp(2.75rem,8vw,5.75rem)]">
           This page didn&apos;t load.
         </h1>
         <p className="mt-5 max-w-xl text-lg text-white/90">Something went wrong on our end. Try again in a moment, or head back to the home page.</p>

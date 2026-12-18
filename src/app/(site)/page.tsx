@@ -4,9 +4,10 @@ import { EventList } from "@/components/site/event-list";
 import { JsonLd } from "@/components/site/page-parts";
 import { Forecast } from "@/components/site/forecast";
 import { SnowStake } from "@/components/site/snow-stake";
-import { dayTickets } from "@/content/prices";
+import { dayTickets, ONLINE_SAVINGS } from "@/content/prices";
 import { photos } from "@/content/photos";
 import { storeLinks } from "@/content/store";
+import { telHref } from "@/lib/contact-links";
 import { getConditions } from "@/lib/conditions";
 import { mountainStatusLabels } from "@/lib/conditions-schema";
 import { getUpcomingEvents } from "@/lib/events";
@@ -27,6 +28,7 @@ export default async function HomePage() {
   const { report, counts } = conditions;
   const powderDay = !!report && report.newSnow24h >= ops.powderDayInches;
   const nightTicket = dayTickets.find((t) => t.heading === "Night")?.rows[0];
+  const fullDayAdult = dayTickets.find((t) => t.heading === "Full day")?.rows[0]?.online;
 
   return (
     <>
@@ -93,12 +95,11 @@ export default async function HomePage() {
               </div>
               <div className="mt-4 grid grid-cols-[8rem_1fr] gap-5 sm:grid-cols-[9.5rem_1fr]">
                 <SnowStake base={report.baseDepth} newSnow={report.newSnow24h} className="h-72 w-full sm:h-80" />
-                <dl className="grid content-start gap-y-4">
-                  <div>
+                <dl className="grid grid-cols-2 content-start gap-x-3 gap-y-4">
+                  <div className="col-span-2">
                     <dt className="type-label text-white/70">New in 24 hours</dt>
                     <dd className={`type-data mt-1 text-5xl ${powderDay ? "text-sun" : ""}`}>{report.newSnow24h}&#8243;</dd>
                   </div>
-                  <div className="grid grid-cols-2 gap-3">
                     <div>
                       <dt className="type-label text-white/70">48 hours</dt>
                       <dd className="type-data mt-1 text-3xl">{report.newSnow48h}&#8243;</dd>
@@ -107,23 +108,20 @@ export default async function HomePage() {
                       <dt className="type-label text-white/70">Season</dt>
                       <dd className="type-data mt-1 text-3xl">{report.seasonTotal}&#8243;</dd>
                     </div>
-                  </div>
-                  <div className="grid grid-cols-2 gap-3 border-t border-white/15 pt-4">
-                    <div>
+                  <div className="border-t border-white/15 pt-4">
                       <dt className="type-label text-white/70">Lifts open</dt>
                       <dd className="type-data mt-1 text-3xl">
                         {counts.liftsOpen}
                         <span className="text-xl text-white/60">/{counts.lifts}</span>
                       </dd>
                     </div>
-                    <div>
+                    <div className="border-t border-white/15 pt-4">
                       <dt className="type-label text-white/70">Runs open</dt>
                       <dd className="type-data mt-1 text-3xl">
                         {counts.trailsOpen}
                         <span className="text-xl text-white/60">/{counts.trails}</span>
                       </dd>
                     </div>
-                  </div>
                 </dl>
               </div>
               {weather && weather.snowNext72h > 0 ? (
@@ -135,7 +133,13 @@ export default async function HomePage() {
           ) : (
             <div className="rounded-[1.25rem] bg-night-deep/80 p-6 ring-1 ring-white/15">
               <h2 className="type-headline text-2xl">Snow report</h2>
-              <p className="mt-2 text-white/85">The first snow report of the season is coming soon. Call the snow line for the latest.</p>
+              <p className="mt-2 text-white/85">
+                The first snow report of the season is coming soon. For the latest, call{" "}
+                <a href={telHref(business.snowPhone || business.phone)} className="font-semibold whitespace-nowrap text-white underline">
+                  {business.snowPhone || business.phone}
+                </a>
+                .
+              </p>
             </div>
           )}
         </div>
@@ -178,7 +182,7 @@ export default async function HomePage() {
             <h2 className="type-display text-4xl text-pine-deep sm:text-5xl">Days</h2>
             <p className="type-headline mt-3 text-xl">{ops.dayHours}</p>
             <p className="mt-2">
-              A full day is $58 online for ages 13 and up, and kids 6 and under ski free when you buy ahead. Season passes have no blackout dates.
+              A full day is {fullDayAdult} online for ages 13 and up, and kids 6 and under ski free when you buy ahead. Season passes have no blackout dates.
             </p>
             <Link href="/tickets" className="mt-4 inline-block font-semibold text-night underline">
               Day ticket prices
@@ -190,7 +194,7 @@ export default async function HomePage() {
           <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-night via-night/50 to-transparent" />
           <div className="max-w-md">
             <h2 className="type-display text-4xl text-sun sm:text-5xl">Nights</h2>
-            <p className="type-headline mt-3 text-xl">{ops.nightHours}</p>
+            {ops.nightHours ? <p className="type-headline mt-3 text-xl">{ops.nightHours}</p> : null}
             <p className="mt-2 text-white/90">
               Pomerelle has run night skiing since 1976. EZ Rider and the Magic Carpet run under the lights
               {nightTicket?.online ? <>, and a night ticket is {nightTicket.online} when you buy online.</> : "."}
@@ -229,7 +233,7 @@ export default async function HomePage() {
                 },
                 {
                   title: "Buy online and save",
-                  body: "Day tickets are $15 less online than at the window. Add lessons, rentals, and a card for anyone who needs one.",
+                  body: `Day tickets are ${ONLINE_SAVINGS} less online than at the window. Add lessons, rentals, and a card for anyone who needs one.`,
                   href: storeLinks.tickets,
                   link: "Buy tickets",
                 },

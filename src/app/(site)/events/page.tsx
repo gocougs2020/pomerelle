@@ -44,7 +44,7 @@ export default async function EventsPage() {
       </Section>
       {past.length ? (
         <Section id="past" tone="frost" title="Recent events">
-          <div className="max-w-4xl opacity-90">
+          <div className="max-w-4xl">
             <EventList events={past} />
           </div>
         </Section>

@@ -29,9 +29,16 @@ export function MenuButton({ groups, extra, buyHref }: { groups: NavGroup[]; ext
     };
     document.addEventListener("keydown", onKey);
     document.body.style.overflow = "hidden";
+    // Everything outside the header goes inert, so Tab can't reach the page hidden behind the panel (WCAG 2.4.11).
+    const header = buttonRef.current?.closest("header");
+    const behind = Array.from(document.body.children).filter(
+      (el): el is HTMLElement => el instanceof HTMLElement && el !== header && !el.contains(header ?? null),
+    );
+    behind.forEach((el) => (el.inert = true));
     return () => {
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = "";
+      behind.forEach((el) => (el.inert = false));
     };
   }, [open]);
 

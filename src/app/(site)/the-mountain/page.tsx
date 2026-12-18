@@ -115,7 +115,7 @@ export default async function TheMountainPage() {
           <Image
             src={photos.slopeSideGrill.src}
             alt={photos.slopeSideGrill.alt}
-            sizes="(min-width: 1024px) 40vw, 100vw"
+            sizes="(min-width: 1024px) 24rem, 28rem"
             placeholder="blur"
             className="aspect-[4/5] w-full max-w-md rounded-[1.25rem] object-cover sm:aspect-[5/4] lg:aspect-square lg:max-w-sm lg:justify-self-end"
           />
@@ -127,7 +127,7 @@ export default async function TheMountainPage() {
           <Image
             src={photos.nightLodge.src}
             alt={photos.nightLodge.alt}
-            sizes="(min-width: 1024px) 40vw, 100vw"
+            sizes="(min-width: 1024px) 24rem, 28rem"
             placeholder="blur"
             className="aspect-[4/5] w-full max-w-md rounded-[1.25rem] object-cover sm:aspect-[5/4] lg:aspect-square lg:max-w-sm"
           />

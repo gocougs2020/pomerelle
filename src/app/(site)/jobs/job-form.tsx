@@ -11,7 +11,7 @@ export function JobForm({ phone }: { phone: string }) {
       schema={jobSchema}
       action={sendJobApplication}
       submitLabel="Send application"
-      pendingLabel="Sending"
+      pendingLabel="Sending…"
       successTitle="Application sent."
       successBody="Thanks for wanting to work at Pomerelle. We read every application and will reach out if it's a fit."
       fallback={`Your application didn't send because the connection dropped. Everything you typed is still here, so try again, or call us at ${phone}.`}

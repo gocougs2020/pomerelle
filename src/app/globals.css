@@ -28,7 +28,8 @@
   --radius-sign: 0.375rem;
   --radius-pill: 999px;
 
-  --shadow-lift: 0 1px 0 rgb(23 40 54 / 0.08), 0 12px 28px -14px rgb(23 40 54 / 0.35);
+  --shadow-lift:
+    0 1px 0 rgb(23 40 54 / 0.08), 0 12px 28px -14px rgb(23 40 54 / 0.35);
 
   --breakpoint-xs: 26rem;
 }
@@ -137,6 +138,7 @@
   /* Rich text from the admin editor (sanitized on save and on render). */
   .prose-pom {
     max-width: 68ch;
+    overflow-wrap: anywhere;
     font-size: 1.0625rem;
     line-height: 1.7;
   }
@@ -144,6 +146,9 @@
     margin-top: 1em;
   }
   .prose-pom h2,
+  .prose-pom > :first-child {
+    margin-top: 0;
+  }
   .prose-pom h3 {
     font-variation-settings: "wdth" 115;
     font-weight: 760;
@@ -235,6 +240,10 @@
   }
   .btn-ghost:hover {
     background: rgb(255 255 255 / 0.12);
+  }
+  /* The variants set their own box-shadow; keep the focus halo so the ring reads on light backgrounds. */
+  .btn:focus-visible {
+    box-shadow: 0 0 0 6px var(--color-night);
   }
 }
 

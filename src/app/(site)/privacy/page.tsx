@@ -20,7 +20,8 @@ export default async function PrivacyPage() {
       <PageHero path="/privacy" title="Privacy" intro={<p>What this website collects, why, and what you can ask us to do with it. Last updated {UPDATED}.</p>} />
 
       <div className="bg-snow">
-        <div className="prose-pom measure mx-auto px-4 py-14 sm:px-6 sm:py-20">
+        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20">
+          <div className="prose-pom">
           <h2>The short version</h2>
           <ul>
             <li>This site uses no advertising or tracking cookies and no tracking pixels, and nothing about your visit goes to an advertiser.</li>
@@ -75,11 +76,6 @@ export default async function PrivacyPage() {
             directions, Facebook, and the online store take you to those sites, where their own privacy terms apply.
           </p>
 
-          <h2>Staff sign-in</h2>
-          <p>
-            The staff area of this site uses a sign-in cookie for Pomerelle staff only. Visitors to the public pages never receive it.
-          </p>
-
           <h2>Children</h2>
           <p>
             This website isn&apos;t meant to collect information from children under 13. If you think a child has sent us their information, contact us and
@@ -100,6 +96,7 @@ export default async function PrivacyPage() {
             <br />
             {b.street}, {b.city}, {b.region} {b.postalCode}
           </p>
+          </div>
         </div>
       </div>
     </>

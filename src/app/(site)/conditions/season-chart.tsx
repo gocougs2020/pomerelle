@@ -115,7 +115,7 @@ export function SeasonChart({ days, monthTicks }: { days: Day[]; monthTicks: { i
 
       <details className="mt-4">
         <summary className="cursor-pointer font-semibold text-night underline">Show snowfall as a table</summary>
-        <div className="mt-3 max-h-80 max-w-md overflow-y-auto rounded-sign ring-1 ring-line">
+        <div role="region" aria-label="Snowfall by day" tabIndex={0} className="mt-3 max-h-80 max-w-md overflow-y-auto rounded-sign ring-1 ring-line">
           <table className="w-full text-left">
             <caption className="sr-only">New snow by day this season</caption>
             <thead className="sticky top-0 bg-frost text-sm text-slate">

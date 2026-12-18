@@ -49,7 +49,7 @@ function PostFallback() {
   return (
     <div className="bg-night text-white">
       <div className="mx-auto max-w-4xl px-4 pt-14 pb-16 sm:px-6 lg:pt-20">
-        <p className="type-label text-white/80">Loading post</p>
+        <p className="type-label text-white/80">Loading post…</p>
         <div aria-hidden="true" className="mt-4 h-16 animate-pulse rounded-sign bg-white/10 motion-reduce:animate-none" />
       </div>
     </div>
@@ -84,7 +84,7 @@ async function PostContent({ params }: { params: PageProps<"/news/[slug]">["para
               Mountain news
             </Link>
           </p>
-          <h1 className="type-display mt-4 text-[clamp(2.5rem,7vw,4.75rem)]">{post.title}</h1>
+          <h1 className="type-display mt-4 text-[clamp(2.5rem,7vw,4.75rem)] hyphens-auto wrap-anywhere">{post.title}</h1>
           <p className="mt-5 text-lg text-white/90 sm:text-xl">{post.excerpt}</p>
           <p className="mt-6 text-white/75">
             <time dateTime={post.publishAt.toISOString()}>{formatDateWithYear(post.publishAt)}</time>

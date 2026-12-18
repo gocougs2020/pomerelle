@@ -52,7 +52,7 @@ function EventFallback() {
   return (
     <div className="bg-night text-white">
       <div className="mx-auto max-w-7xl px-4 pt-14 pb-16 sm:px-6 lg:pt-20">
-        <p className="type-label text-white/80">Loading event</p>
+        <p className="type-label text-white/80">Loading event…</p>
         <div aria-hidden="true" className="mt-4 h-16 max-w-xl animate-pulse rounded-sign bg-white/10 motion-reduce:animate-none" />
       </div>
     </div>
@@ -93,10 +93,11 @@ async function EventContent({ params }: { params: PageProps<"/events/[slug]">["p
               </Link>
               <span className="text-white/60"> / {eventKindLabels[event.kind]}</span>
             </p>
-            <h1 className="type-display mt-4 text-[clamp(2.5rem,7vw,5rem)]">{event.title}</h1>
+            <h1 className="type-display mt-4 text-[clamp(2.5rem,7vw,5rem)] hyphens-auto wrap-anywhere">{event.title}</h1>
             <p className="mt-5 max-w-2xl text-lg text-white/90 sm:text-xl">{event.summary}</p>
           </div>
-          <dl className="rounded-[1.25rem] bg-night-deep/80 p-6 ring-1 ring-white/15">
+          <div className="rounded-[1.25rem] bg-night-deep/80 p-6 ring-1 ring-white/15">
+          <dl>
             <div>
               <dt className="sr-only">Date</dt>
               <dd className="type-headline text-2xl text-sun">{formatDateLong(event.startsAt)}</dd>
@@ -123,6 +124,7 @@ async function EventContent({ params }: { params: PageProps<"/events/[slug]">["p
                 <dd className="text-lg">{event.priceText}</dd>
               </div>
             ) : null}
+          </dl>
             {isPast ? (
               <p className="mt-5 rounded-sign bg-white/10 px-3 py-2 text-white/90">This event has already happened.</p>
             ) : (
@@ -137,7 +139,7 @@ async function EventContent({ params }: { params: PageProps<"/events/[slug]">["p
                 </a>
               </div>
             )}
-          </dl>
+          </div>
         </div>
       </header>
 

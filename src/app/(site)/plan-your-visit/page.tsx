@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Note, PageHero, Section } from "@/components/site/page-parts";
 import { photos } from "@/content/photos";
-import { RFID_CARD } from "@/content/prices";
+import { ONLINE_SAVINGS, RFID_CARD } from "@/content/prices";
 import { storeLinks } from "@/content/store";
 import { directionsHref, telHref } from "@/lib/contact-links";
 import { getBusiness, getOperations } from "@/lib/settings";
@@ -127,7 +127,7 @@ export default async function PlanYourVisitPage() {
               <a href={storeLinks.tickets} className={linkClass}>
                 Buy your tickets online
               </a>{" "}
-              and save $15 a ticket. Add lessons, rentals, and a {RFID_CARD} Pomerelle card for anyone who doesn&apos;t have one.
+              and save {ONLINE_SAVINGS} a ticket. Add lessons, rentals, and a {RFID_CARD} Pomerelle card for anyone who doesn&apos;t have one.
             </li>
             <li>Pick up your Pomerelle card at the ticket office on your first visit.</li>
           </ol>

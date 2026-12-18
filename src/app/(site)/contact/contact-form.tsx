@@ -11,7 +11,7 @@ export function ContactForm({ phone }: { phone: string }) {
       schema={contactSchema}
       action={sendContactMessage}
       submitLabel="Send message"
-      pendingLabel="Sending"
+      pendingLabel="Sending…"
       successTitle="Message sent."
       successBody="Thanks for writing. Someone from the office will reply to the email address you gave."
       fallback={`Your message didn't send because the connection dropped. Everything you typed is still here, so try again, or call us at ${phone}.`}

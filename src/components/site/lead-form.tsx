@@ -164,7 +164,7 @@ export function LeadForm({ id, fields, schema, submitLabel, pendingLabel, succes
     <form ref={formRef} onSubmit={onSubmit} noValidate aria-describedby={formError ? `${uid}-summary` : undefined} className="grid gap-5 sm:grid-cols-2">
       <div ref={summaryRef} tabIndex={-1} id={`${uid}-summary`} aria-live="polite" className="sm:col-span-2 empty:hidden">
         {formError ? (
-          <p className="flex gap-2 rounded-sign border-l-4 border-alarm bg-[#fbeceb] px-4 py-3 text-ink">
+          <p className="flex gap-2 rounded-sign border-l-4 border-alarm bg-alarm/10 px-4 py-3 text-ink">
             <ErrorIcon />
             <span>{formError}</span>
           </p>
@@ -191,7 +191,7 @@ export function LeadForm({ id, fields, schema, submitLabel, pendingLabel, succes
                 {f.options.map((o) => (
                   <label
                     key={o.value}
-                    className="relative inline-flex min-h-11 cursor-pointer items-center rounded-pill border-2 border-line bg-white px-4 py-2 text-[0.95rem] text-ink transition-colors hover:border-sky-deep has-checked:border-night has-checked:bg-night has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-sun"
+                    className="relative inline-flex min-h-11 cursor-pointer items-center rounded-pill border-2 border-line bg-white px-4 py-2 text-[0.95rem] text-ink transition-colors hover:border-sky-deep has-checked:border-night has-checked:bg-night has-checked:text-white has-focus-visible:shadow-[0_0_0_6px_var(--color-night)] has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-sun"
                   >
                     <input
                       type="radio"

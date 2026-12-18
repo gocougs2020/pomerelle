@@ -121,3 +121,6 @@ export const rentals: { heading: string; rows: PriceRow[] }[] = [
 ];
 
 export const RFID_CARD = "$5";
+
+/** How much less each day or night ticket costs online than at the window (see dayTickets). */
+export const ONLINE_SAVINGS = "$15";

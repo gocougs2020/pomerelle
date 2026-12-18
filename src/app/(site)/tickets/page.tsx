@@ -2,23 +2,25 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Faq, Note, PageHero, PriceTable, Section } from "@/components/site/page-parts";
 import { photos } from "@/content/photos";
-import { dayTickets, RFID_CARD, ticketPacks } from "@/content/prices";
+import { dayTickets, ONLINE_SAVINGS, RFID_CARD, ticketPacks } from "@/content/prices";
 import { storeLinks } from "@/content/store";
+import { getBusiness } from "@/lib/settings";
 
 export const metadata: Metadata = {
   title: "Lift tickets",
-  description: `Day, half-day, and night lift tickets at Pomerelle. Buy online and save $15 a ticket. Kids 6 and under ski free with an online ticket. Every skier needs a ${RFID_CARD} reusable Pomerelle card.`,
+  description: `Day, half-day, and night lift tickets at Pomerelle. Buy online and save ${ONLINE_SAVINGS} a ticket. Kids 6 and under ski free with an online ticket. Every skier needs a ${RFID_CARD} reusable Pomerelle card.`,
   alternates: { canonical: "/tickets" },
 };
 
-export default function TicketsPage() {
+export default async function TicketsPage() {
+  const b = await getBusiness();
   return (
     <>
       <PageHero
         path="/tickets"
         title="Lift tickets"
         photo={photos.blueSkyRidge}
-        intro={<p>Buy online before you drive up and every ticket is $15 less than at the window. Kids 6 and under ski free with an online ticket.</p>}
+        intro={<p>Buy online before you drive up and every ticket is {ONLINE_SAVINGS} less than at the window. Kids 6 and under ski free with an online ticket.</p>}
         actions={
           <>
             <a href={storeLinks.tickets} className="btn btn-sun px-6 text-lg">
@@ -133,7 +135,11 @@ export default function TicketsPage() {
           />
         </div>
         <p className="mt-6">
-          More questions? Email <a href="mailto:info@pomerelle.com" className="font-semibold text-night underline">info@pomerelle.com</a>.
+          More questions? Email{" "}
+          <a href={`mailto:${b.email}`} className="font-semibold text-night underline">
+            {b.email}
+          </a>
+          .
         </p>
       </Section>
 

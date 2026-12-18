@@ -46,7 +46,7 @@ export default async function SeasonPassesPage() {
             <ul className="mt-4 list-disc space-y-2 pl-6 text-lg marker:text-pine">
               <li>Every day we&apos;re open, all season, with no blackout dates.</li>
               <li>Day skiing, {ops.dayHours}.</li>
-              <li>Night skiing, {ops.nightHours}.</li>
+              {ops.nightHours ? <li>Night skiing, {ops.nightHours}.</li> : null}
             </ul>
             <div className="mt-8">
               <Note title="Your Pomerelle card comes with your pass">

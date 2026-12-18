@@ -114,9 +114,9 @@ export default function TrailMapPage() {
               {lifts.map((l) => (
                 <tr key={l.name}>
                   <th scope="row" className="px-4 py-3 sm:px-5">
-                    <span className="type-headline text-lg whitespace-nowrap text-night sm:text-xl">{l.name}</span>
+                    <span className="type-headline text-lg text-night sm:text-xl">{l.name}</span>
                   </th>
-                  <td className="px-3 py-3 whitespace-nowrap text-ink">{l.type}</td>
+                  <td className="px-3 py-3 text-ink">{l.type}</td>
                   <td className="py-3 pr-4 pl-3 text-right font-semibold text-ink sm:pr-5">{l.night}</td>
                 </tr>
               ))}
