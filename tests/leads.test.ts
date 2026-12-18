@@ -1,7 +1,7 @@
 import { eq } from "drizzle-orm";
 import { describe, expect, it, vi } from "vitest";
 import { db } from "@/db";
-import { leads } from "@/db/schema";
+import { leads, rateLimitBuckets } from "@/db/schema";
 import { flushAfter, setClientIp } from "./setup";
 
 vi.spyOn(console, "info").mockImplementation(() => {});
@@ -19,6 +19,15 @@ describe("public contact form", () => {
     const [row] = await db.select().from(leads).where(eq(leads.email, "jordan@example.com"));
     expect(row).toMatchObject({ kind: "contact", name: "Jordan Lee", suspectedSpam: false, emailed: true, notifyError: null });
     expect(row.details).toEqual({ topic: "Lessons" });
+  });
+
+  it("never stores the sender's internet address in the rate-limit table", async () => {
+    setClientIp("198.51.100.77");
+    await submitLead("contact", { ...good, email: "privacy@example.com" }, "/contact");
+    await flushAfter();
+    const keys = (await db.select({ key: rateLimitBuckets.key }).from(rateLimitBuckets)).map((r) => r.key);
+    expect(keys.length).toBeGreaterThan(0);
+    expect(keys.join(" ")).not.toMatch(/198\.51\.100\.77|privacy@example\.com/);
   });
 
   it("files group-trip questions as group requests", async () => {

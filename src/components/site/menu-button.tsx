@@ -12,7 +12,8 @@ export function MenuButton({ groups, extra, buyHref }: { groups: NavGroup[]; ext
   const pathname = usePathname();
   const buttonRef = useRef<HTMLButtonElement>(null);
 
-  // Close after navigating.
+  // Close after navigating (back and forward included). Links also close it on click, because a
+  // same-page link like /lessons#ladies-day doesn't change the pathname.
   const [lastPath, setLastPath] = useState(pathname);
   if (pathname !== lastPath) {
     setLastPath(pathname);
@@ -76,6 +77,7 @@ export function MenuButton({ groups, extra, buyHref }: { groups: NavGroup[]; ext
                       <Link
                         href={l.href}
                         aria-current={pathname === l.href ? "page" : undefined}
+                        onClick={() => setOpen(false)}
                         className="block py-2.5 pl-4 text-lg text-white/90 no-underline hover:text-white aria-[current=page]:font-bold aria-[current=page]:text-white"
                       >
                         {l.label}
@@ -89,7 +91,7 @@ export function MenuButton({ groups, extra, buyHref }: { groups: NavGroup[]; ext
           <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 border-t border-white/15 pt-6">
             {extra.map((l) => (
               <li key={l.href}>
-                <Link href={l.href} className="py-2 text-white/85 underline">
+                <Link href={l.href} onClick={() => setOpen(false)} className="py-2 text-white/85 underline">
                   {l.label}
                 </Link>
               </li>
