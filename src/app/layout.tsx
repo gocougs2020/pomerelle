@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     template: "%s | Pomerelle Mountain Resort",
   },
   description:
-    "A family-run ski and snowboard hill in the Albion Mountains of southern Idaho. Deep snow, night skiing Tuesday through Saturday, lessons for every age, and no blackout dates.",
+    "A family-owned ski and snowboard mountain in the Albion Mountains of southern Idaho. Deep snow, night skiing Tuesday through Saturday, lessons for every age, and no blackout dates.",
   applicationName: "Pomerelle",
   openGraph: { type: "website", siteName: "Pomerelle Mountain Resort", locale: "en_US" },
   twitter: { card: "summary_large_image" },

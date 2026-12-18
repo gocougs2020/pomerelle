@@ -55,8 +55,8 @@ export default async function HomePage() {
             <h1 id="hero-title" className="type-display mt-5 text-[clamp(3rem,10vw,7.25rem)]">
               {powderDay && report ? (
                 <>
-                  {report.newSnow24h} inches overnight.
-                  <span className="block text-sun">Get up here.</span>
+                  {report.newSnow24h} inches of new snow.
+                  <span className="block text-sun">Powder day.</span>
                 </>
               ) : (
                 <>
@@ -66,7 +66,7 @@ export default async function HomePage() {
               )}
             </h1>
             <p className="mt-6 max-w-[34rem] text-lg text-white/90 sm:text-xl">
-              Deep snow and a family-owned hill in the Albion Mountains of southern Idaho, with night skiing under the lights.
+              Big snow at 8,762 feet in the Albion Mountains of southern Idaho, with night skiing under the lights. Family owned and run.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href={storeLinks.tickets} className="btn btn-sun px-6 text-lg">
@@ -159,7 +159,7 @@ export default async function HomePage() {
             )}
           </div>
           <div>
-            <h2 className="type-display text-[clamp(2.25rem,5vw,3.5rem)] text-night">On the summit</h2>
+            <h2 className="type-display text-[clamp(2.25rem,5vw,3.5rem)] text-night">Mountain forecast</h2>
             <div className="mt-6">
               <Forecast weather={weather} days={5} layout="list" />
             </div>
@@ -189,7 +189,7 @@ export default async function HomePage() {
             <h2 className="type-display text-4xl text-sun sm:text-5xl">Nights</h2>
             <p className="type-headline mt-3 text-xl">{ops.nightHours}</p>
             <p className="mt-2 text-white/90">
-              We&apos;ve been lighting up the hill since 1976. EZ Rider and the Magic Carpet run under the lights
+              Pomerelle has run night skiing since 1976. EZ Rider and the Magic Carpet run under the lights
               {nightTicket?.online ? <>, and a night ticket is {nightTicket.online} when you buy online.</> : "."}
             </p>
             {ops.scheduleNote ? <p className="mt-3 font-semibold text-sun">{ops.scheduleNote}</p> : null}
@@ -211,10 +211,10 @@ export default async function HomePage() {
           </div>
           <div>
             <h2 id="first-title" className="type-display text-[clamp(2.25rem,5vw,3.75rem)] text-night">
-              Coming up the canyon?
+              Skip the ticket window
             </h2>
             <p className="mt-4 max-w-xl text-lg">
-              Every skier and rider uses a reusable Pomerelle card ($5, bought once). Set it up before you leave home and you can skip the ticket window.
+              Every skier and rider uses a reusable Pomerelle card ($5, bought once). Set it up before you leave home and go straight to the lift.
             </p>
             <ol className="mt-8 space-y-5">
               {[
@@ -266,13 +266,12 @@ export default async function HomePage() {
         <Image src={photos.snowGhosts.src} alt="" fill sizes="100vw" placeholder="blur" className="-z-20 object-cover object-top opacity-60" />
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-night via-night/85 to-night/30" />
         <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:py-28">
-          <h2 id="mountain-title" className="type-display max-w-3xl text-[clamp(2.5rem,7vw,5.5rem)]">
-            Small hill.
-            <span className="block text-sky">Big snow.</span>
+          <h2 id="mountain-title" className="type-display max-w-4xl text-[clamp(2.5rem,6vw,4.75rem)]">
+            Some of the deepest snow in southern Idaho.
           </h2>
           <p className="mt-6 max-w-2xl text-lg text-white/90 sm:text-xl">
-            The summit sits at 8,762 feet, with 1,002 feet of vertical below it and an average of 500 inches of snow a year. Two triple chairs, a Magic Carpet, a lodge
-            with a grill out on the deck, and nothing fancy. Just a lot of snow.
+            The summit sits at 8,762 feet, with 1,002 feet of vertical below it and an average of 500 inches of snow a year. Two triple chairs, a Magic
+            Carpet, and a lodge with a grill out on the deck.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/the-mountain" className="btn btn-sun">
@@ -290,7 +289,7 @@ export default async function HomePage() {
         <section aria-labelledby="news-title" className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-24">
           <div className="flex items-end justify-between gap-4">
             <h2 id="news-title" className="type-display text-[clamp(2.25rem,5vw,3.5rem)] text-night">
-              From the hill
+              Mountain news
             </h2>
             <Link href="/news" className="type-label mb-1 shrink-0 text-base text-night underline">
               All news

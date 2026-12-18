@@ -11,7 +11,7 @@ export async function SiteFooter() {
       <div className="mx-auto grid max-w-7xl gap-10 px-4 pt-14 pb-10 sm:px-6 md:grid-cols-[1.2fr_1fr] lg:grid-cols-[1.1fr_1fr_1.6fr]">
         <div>
           <p className="type-display text-4xl text-white">Pomerelle</p>
-          <p className="mt-3 max-w-xs">Winter&apos;s better up here. A family-owned ski hill in the Albion Mountains of southern Idaho.</p>
+          <p className="mt-3 max-w-xs">Winter&apos;s better up here. Family-owned skiing and snowboarding in the Albion Mountains of southern Idaho.</p>
           <address className="mt-6 not-italic">
             <a href={directionsHref(b.street, b.city, b.region, b.postalCode)} className="text-white underline decoration-white/40 hover:decoration-white">
               {b.street}

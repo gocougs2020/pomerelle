@@ -21,7 +21,7 @@ export default function LeadThankYouEmail({
       <Text style={textStyle}>
         For anything about today on the mountain, the snow report line is {snowPhone} and the ticket office is {phone}.
       </Text>
-      <Text style={textStyle}>See you on the hill.</Text>
+      <Text style={textStyle}>See you on the mountain.</Text>
     </EmailLayout>
   );
 }
