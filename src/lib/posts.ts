@@ -10,6 +10,7 @@ import { sanitizeRichText } from "@/lib/sanitize";
 import { requirePermission } from "@/lib/session";
 import { rememberOldSlug } from "@/lib/slug-redirects";
 import { zonedLocalToUtc } from "@/lib/time";
+import { POSTS_PER_PAGE } from "./news-paging";
 
 export type PostSummary = {
   id: string;
@@ -38,7 +39,6 @@ const summaryColumns = {
 /** Live = published and its publish time has passed. Scheduling needs no job: the query decides. */
 const live = and(eq(posts.status, "published"), lte(posts.publishAt, sql`now()`));
 
-import { POSTS_PER_PAGE } from "@/lib/news-paging";
 export { POSTS_PER_PAGE };
 
 export async function getLatestPosts(limit = 3): Promise<PostSummary[]> {
