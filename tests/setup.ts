@@ -12,6 +12,11 @@ import { AuthError } from "@/lib/errors";
 import { can, type Permission } from "@/lib/permissions";
 import type { Staff } from "@/lib/session";
 
+// Tests also run inside the Vercel production build, where VERCEL_ENV is "production"
+// and a real Resend key may be set. Pin both so email is printed, never sent.
+vi.stubEnv("VERCEL_ENV", "development");
+vi.stubEnv("RESEND_API_KEY", "");
+
 const state = vi.hoisted(() => ({
   db: null as unknown,
   client: null as unknown,
