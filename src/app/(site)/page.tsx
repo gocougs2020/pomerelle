@@ -55,7 +55,7 @@ export default async function HomePage() {
             <h1 id="hero-title" className="type-display mt-5 text-[clamp(3rem,10vw,7.25rem)]">
               {powderDay && report ? (
                 <>
-                  {report.newSnow24h} inches of new snow.
+                  {report.newSnow24h} {report.newSnow24h === 1 ? "inch" : "inches"} of new snow.
                   <span className="block text-sun">Powder day.</span>
                 </>
               ) : (
