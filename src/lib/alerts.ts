@@ -13,7 +13,7 @@ export type Alert = { id: string; message: string; tone: AlertTone; linkUrl: str
 /** Active alerts for the top of every public page. Rechecked every five minutes for scheduled starts and ends. */
 export async function getActiveAlerts(): Promise<Alert[]> {
   "use cache";
-  cacheLife({ stale: 60, revalidate: 300, expire: 3600 });
+  cacheLife({ stale: 300, revalidate: 300, expire: 3600 });
   cacheTag("alerts");
   try {
     return await db
