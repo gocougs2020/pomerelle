@@ -1,0 +1,8 @@
+# Three-day rule: never install a package version published less than three days ago.
+minimumReleaseAge: 4320
+
+onlyBuiltDependencies:
+  - sharp
+  - esbuild
+ignoredBuiltDependencies:
+  - unrs-resolver
