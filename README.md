@@ -76,7 +76,7 @@ Vercel builds every push. Production runs `scripts/vercel-build.sh`, which:
 3. seeds owners from `ADMIN_EMAILS` and the starter content, once;
 4. then builds.
 
-Preview deployments use their own Neon branch and never touch the production database.
+Preview deployments use their own Neon branch and never touch the production database. Each preview build migrates its branch and loads the starter content into it once, so a preview shows real lifts, trails and the snow report. In Vercel, the Neon integration creates that branch when "Preview" is ticked under its deployment branching settings.
 
 - **Database changes:** edit `src/db/schema.ts`, run `pnpm db:generate`, commit the new file in `drizzle/`, and it applies on the next production build.
 - **Rolling back:** promote the previous deployment in Vercel (Deployments, then "Promote to Production"). Migrations don't roll back automatically, so write them to be backward compatible.
