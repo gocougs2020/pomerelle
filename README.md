@@ -69,12 +69,11 @@ Prices live in `src/content/prices.ts` and store links in `src/content/store.ts`
 
 ## Deployment
 
-Vercel builds every push. Production runs `scripts/vercel-build.sh`, which:
+Vercel builds every push with `scripts/vercel-build.sh`. Every build, preview and production, starts with lint, typecheck and the unit tests, so a pull request shows a failing check before it is merged. Production then:
 
-1. runs `pnpm check`;
-2. applies migrations (`pnpm db:migrate`);
-3. seeds owners from `ADMIN_EMAILS` and the starter content, once;
-4. then builds.
+1. applies migrations (`pnpm db:migrate`);
+2. seeds owners from `ADMIN_EMAILS` and the starter content, once;
+3. builds.
 
 Preview deployments use their own Neon branch and never touch the production database. Each preview build migrates its branch and loads the starter content into it once, so a preview shows real lifts, trails and the snow report. In Vercel, the Neon integration creates that branch when "Preview" is ticked under its deployment branching settings.
 
@@ -87,7 +86,7 @@ Preview deployments use their own Neon branch and never touch the production dat
 - **Form messages aren't arriving.** The message is still saved in the `leads` table. Check `notify_error` on the row, then check that `RESEND_API_KEY` is set and the sending domain is verified in Resend.
 - **The forecast looks old or is missing.** The National Weather Service API is sometimes slow or down. The site then shows the last good forecast, marked as not current, and tries again within 30 minutes. With no saved forecast, the page shows the snow report without one.
 - **A page shows old content.** Pages are cached and refresh within 5 minutes; edits made through the site's own data functions refresh them right away.
-- **The build fails on Vercel.** Production runs `pnpm check` first. Run `pnpm check && pnpm build` locally to see the same error.
+- **The build fails on Vercel.** Every build runs lint, typecheck and the unit tests first, and the build log names each one that failed with the file and line. Run `pnpm check && pnpm build` locally to see the same error.
 - **Spam is getting through.** Suspected spam is labeled, not blocked. If real spam becomes a problem, set `SPAM_MODE=block`.
 
 ## Accounts and transfer
